@@ -1,4 +1,4 @@
-[####Quick Start](https://github.com/doomdagger/s_framework/wiki/Quick-Start)
+####[Quick Start](https://github.com/doomdagger/s_framework/wiki/Quick-Start)
 [####Core Components]()
 [####Configuration]()
 [####Model Generator]()
