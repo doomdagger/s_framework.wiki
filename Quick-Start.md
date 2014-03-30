@@ -10,7 +10,7 @@ com.hg.ecommerce.service.impl    //Service Implementation
 * `com.hg.ecommerce.dao.impl`主要存放DAO类，DAO类一般无需二次开发，使用框架提供的API来进行数据库访问操作。
 * `com.hg.ecommerce.service.impl`主要存放Service类，即服务类。服务类通过DAO类进行数据库访问操作，并在原始数据的基础上，进行加工处理，使得数据适合返回前端框架，服务类将主要被控制器类使用。
 
-Quick Start
+快速开始
 ------
 
 ####简单配置
