@@ -1,6 +1,6 @@
 # **数据库操作对象**
 ## **Step1：配置Dao**
-1. 创建一个Dao继承BaseDaoImpl\<T\> T:是对应实体类；
+1. 创建一个Dao并继承BaseDaoImpl\<T\> T:是对应实体类；
 2. 给该Dao添加类注解@Repository("") 参数习惯为该Dao类名，首字母小写；
 3. 添加JdbcTemplate实例，并添加注解@Autowired，同时重写getJdbcTemplate方法，添加setJdbcTemplate方法
 ```
@@ -32,3 +32,9 @@ public class SysSettingServiceImpl implements SysSettingService {
 	
 }
 ```
+
+# **Dao的用法**
+1. 重要的类：
+1. BaseDaoImpl
+2. SQLWrapper
+3. Projections
