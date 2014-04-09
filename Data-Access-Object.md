@@ -47,7 +47,7 @@ SQLWrapper.instance().select().fields("ID").fields("name").where().eq("name", "j
 SQLWrapper.instance().update().set("name", "lihe").set("height", "180");
 ```
 
-> **ProjectedWrapper** 聚合函数查询工具类，只能结合SQLWrapper中的selectByProjectedWrapper()一起使用，如下
+> **ProjectedWrapper** 聚合函数查询工具类，只能结合SQLWrapper中的selectByProjectedWrapper(projectedWrapper)一起使用，如下
 ```
 SQLWrapper.instance().select(ProjectedWrapper.instance().SUM("money", "t_money")).where().eq("name","joe");
 ProjectedWrapper.instance().AVG(field, alias);
