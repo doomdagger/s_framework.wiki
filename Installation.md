@@ -21,8 +21,7 @@ s_framework需要[Apache Tomcat 7.0.53](http://tomcat.apache.org/download-70.cgi
 ![maven配置](http://git.oschina.net/uploads/images/2014/0409/090957_ca1e997c_72755.jpeg)
 6. 此时配置文件路径已经更新，点击`open file`。
 ![open file](http://git.oschina.net/uploads/images/2014/0409/091121_7f540f36_72755.jpeg)
-7. 点击`ok`退出`Preferences`面板，此时Eclipse已经为你打开了`settings.xml`，请点击下载我为你提供的[se
-ttings.xml](http://git.oschina.net/jetinbrain/erp/attach_files/download?i=1718&u=http%3A%2F%2Ffiles.git.oschina.net%2Fgroup1%2FM00%2F00%2F12%2FcHwGbFNEoHeADWU4AAAtJJBj7eE654.xml%3Ftoken%3D2c356ae0f1b423a39b05bb33939c61b0%26ts%3D1397006469%26filename%3Dsettings.xml)，将其中的内容全部覆盖Eclipse中打开的`settings.xml`，并保存。
+7. 点击`ok`退出`Preferences`面板，此时Eclipse已经为你打开了`settings.xml`，请点击下载我为你提供的[settings.xml](http://git.oschina.net/jetinbrain/erp/attach_files/download?i=1718&u=http%3A%2F%2Ffiles.git.oschina.net%2Fgroup1%2FM00%2F00%2F12%2FcHwGbFNEoHeADWU4AAAtJJBj7eE654.xml%3Ftoken%3D2c356ae0f1b423a39b05bb33939c61b0%26ts%3D1397006469%26filename%3Dsettings.xml)，将其中的内容全部覆盖Eclipse中打开的`settings.xml`，并保存。
 8. 回到`Preferences`面板中的`Maven -> User Settings`，点击右侧的`Update Settings`按钮。
 ![update settings](http://git.oschina.net/uploads/images/2014/0409/091756_9fd11f9b_72755.jpeg)
 9. maven配置完成。
