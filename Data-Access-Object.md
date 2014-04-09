@@ -20,9 +20,9 @@ public class SysSettingDao extends BaseDaoImpl<SysSetting>{
 ```
 
 ## **Step2：service层使用Dao**
-1.给service的实现类(com.*.*.service.impl)添加类注解@Component("")参数依然为类名(首字母小写)
-2.添加你想要的Dao实例，如下面的SysSettingDao，并添加注解@Autowired，无须提供实例的get和set方法
-3.接下来就能在该service实现类中使用这个注入的Dao实例
+1. 给service的实现类(com.*.*.service.impl)添加类注解@Component("")参数依然为类名(首字母小写)
+2. 添加你想要的Dao实例，如下面的SysSettingDao，并添加注解@Autowired，无须提供实例的get和set方法
+3. 接下来就能在该service实现类中使用这个注入的Dao实例
 ```
 @Component("sysSettingService")
 public class SysSettingServiceImpl implements SysSettingService {
