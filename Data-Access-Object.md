@@ -34,7 +34,23 @@ public class SysSettingServiceImpl implements SysSettingService {
 ```
 
 # **Dao的用法**
-1. 重要的类：
-1. BaseDaoImpl
-2. SQLWrapper
-3. Projections
+重要的类：BaseDaoImpl  SQLWrapper  ProjectedWrapper
+> **BaseDaoImpl** 这里面的方法都是dao直接对单表进行操作的方法
+
+
+
+> **SQLWrapper** 作为BaseDaoImpl中的大部分方法的参数，该类主要是生成一个sql语句的转换类，目前只支持对单表进行操作,大致使用方法如下
+```
+SQLWrapper.instance().insert().fields().values();
+SQLWrapper.instance().delete().where().eq("ID", "1");
+SQLWrapper.instance().select().fields("ID").fields("name").where().eq("name", "joe").gt("height", "180");
+SQLWrapper.instance().update().set("name", "lihe").set("height", "180");
+```
+
+> **ProjectedWrapper** 聚合函数查询工具类，只能结合SQLWrapper中的selectByProjectedWrapper()一起使用，如下
+```
+SQLWrapper.instance().select(ProjectedWrapper.instance().SUM("money", "t_money")).where().eq("name","joe");
+ProjectedWrapper.instance().AVG(field, alias);
+ProjectedWrapper.instance().COUNT(field, alias);
+...
+```
