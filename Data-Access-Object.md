@@ -1,7 +1,7 @@
 # **数据库操作对象**
 ## **步骤1**
 继承BaseDaoImpl
-``
+```
 com.*.*.dao.impl 
 @Repository("sysSettingDao")
 public class SysSettingDao extends BaseDaoImpl<SysSetting>{
@@ -15,4 +15,4 @@ public class SysSettingDao extends BaseDaoImpl<SysSetting>{
 		this.jdbcTemplate = jdbcTemplate;
 	}
 }
-``
+```
