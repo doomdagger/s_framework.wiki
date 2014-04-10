@@ -1,4 +1,4 @@
-# **数据库操作对象**
+
 ## **Step1：配置Dao**
 1. 创建一个Dao并继承BaseDaoImpl\<T\> T:是对应实体类；
 2. 给该Dao添加类注解@Repository("") 参数习惯为该Dao类名，首字母小写；
