@@ -2,7 +2,7 @@
 ####[Quick Start](https://github.com/doomdagger/s_framework/wiki/Quick-Start)
 ####[Core Components]()
 ####[Configuration]()
-####[Model Generator]()
+####[Model Generator](https://github.com/doomdagger/s_framework.wiki.git)
 ####[Data Access Object](https://github.com/doomdagger/s_framework/wiki/Data-Access-Object)
 ####[MVC Extension]()
 
