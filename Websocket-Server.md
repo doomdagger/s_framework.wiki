@@ -117,7 +117,7 @@ socket.emit("anything", anyObject); //仅触发此Socket的名为'anything'的�
 
 socket.broadcast("anything", anyObject); //与上面的方法不同，此方法触发除了当前Socket外的全部其他活跃Socket的'anyting'事件，并附带上消息对象`anyObject`，消息名可以为任何字符串，消息内容可以为任何类型的实体对象。
 
-ConnectionUtil.emit("anything", anyObject); //触发全部活跃Socket(注意：是全部)的'anyting'事件，并附带上消息对象`anyObject`，消息名可以为任何字符串，消息内容可以为任何类型的实体对象。
+ConnectionHub.emit("anything", anyObject); //触发全部活跃Socket(注意：是全部)的'anyting'事件，并附带上消息对象`anyObject`，消息名可以为任何字符串，消息内容可以为任何类型的实体对象。
 ```
 
 #### 响应事件
@@ -146,32 +146,32 @@ public void onConnection(final Socket socket) {
     socket.emit("ready", true);
 
     socket.on("signin", new SocketEventListener<User>() {
-			@Override
-			public void actionPerformed(User user) {
-				if(userService.checkUser(user)) {
-                                      //ConnectionHub.bindSocket(String sessionId, String userId)
-                                      ConnectionHub.bindSocket(socket.getSessionId, user.getId);
+	@Override
+	public void actionPerformed(User user) {
+		if(userService.checkUser(user)) {
+                       //ConnectionHub.bindSocket(String sessionId, String userId)
+                       ConnectionHub.bindSocket(socket.getSessionId, user.getId);
                                       
-                                      socket.setAttribute("userId", user.getId); //set attribute on socket for caching
-                                }
-			}
-		});    
+                       socket.setAttribute("userId", user.getId); //set attribute on socket for caching
+                 }
+	}
+    });    
 
     socket.on("say", new SocketEventListener<Message>() {
-			@Override
-			public void actionPerformed(Message message) {
-                                //this method receive an array of String or just a single String, which indicate a user identifier
-                                List<Socket> sockets = ConnectionHub.getSocketsViaBinding(message.getToUserIds()); 
-				for(Socket socket : sockets) socket.emit("system", socket.getAttribute("userId")+"is online");
+	@Override
+	public void actionPerformed(Message message) {
+             //this method receive an array of String or just a single String, which indicate a user identifier
+             List<Socket> sockets = ConnectionHub.getSocketsViaBinding(message.getToUserIds()); 
+             for(Socket socket : sockets) socket.emit("system", socket.getAttribute("userId")+"is online");
 
-                                List<String> offlineUserIds = ConnectionHub.getOfflineBindings(message.getToUserIds());
+             List<String> offlineUserIds = ConnectionHub.getOfflineBindings(message.getToUserIds());
                                 
-                                messageService.addMessageToUserByIds(offlineUserIds); //save offline messages to database for offline users
-			}
+             messageService.addMessageToUserByIds(offlineUserIds); //save offline messages to database for offline users
+	}
 
-		});
+    });
     
 }
 ```
 
-For Client Side Wiki, Click [Here](https://github.com/doomdagger/MyWebsocket/blob/master/README.md) :)
+### For Client Side Wiki, Click [Here](https://github.com/doomdagger/MyWebsocket/blob/master/README.md) :)
