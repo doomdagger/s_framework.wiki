@@ -174,4 +174,4 @@ public void onConnection(final Socket socket) {
 }
 ```
 
-For Client Side Wiki, Click Here :)
+For Client Side Wiki, Click [Here](https://github.com/doomdagger/MyWebsocket/blob/master/README.md) :)
