@@ -120,3 +120,51 @@ socket.broadcast("anything", anyObject); //与上面的方法不同，此方法�
 ConnectionUtil.emit("anything", anyObject); //触发全部活跃Socket(注意：是全部)的'anyting'事件，并附带上消息对象`anyObject`，消息名可以为任何字符串，消息内容可以为任何类型的实体对象。
 ```
 
+#### 响应事件
+
+> 直接调用Socket的on方法，可以为Socket注册响应事件的监听器，同一个事件可以注册多个监听器，但是！！**同一事件的全部监听器接收的消息对象类型必须一致，这在逻辑上说的通，而且对于框架来说，也是必须的**
+
+```java
+socket.on("say", new SocketEventListener<String>() { //为say事件注册监听器，消息对象类型为String
+	@Override
+	public void actionPerformed(String message) {
+		System.out.println(message);
+				
+		socket.emit("say", "do not say anything");
+	}
+});
+```
+
+#### ConnectionHub对象
+
+>为了方便开发者开发各种形式的应用，ConnectionHub支持开发者为每个Socket对象绑定一个额外的id，比如说，开发者可能会想使用user id来标识一个Socket对象，以方便根据user id而不是无意义的session id来获取某个Socket对象。事例如下：
+
+```java
+@Override
+public void onConnection(final Socket socket) {
+    
+    socket.emit('ready', true);
+
+    socket.on('signin', new SocketEventListener<User>() {
+			@Override
+			public void actionPerformed(User user) {
+				if(userService.checkUser(user)) {
+                                      //ConnectionHub.bindSocket(String sessionId, String userId)
+                                      ConnectionHub.bindSocket(socket.getSessionId, user.getId);
+                                      
+                                      socket.setAttribute('userId', user.getId); //set attribute on socket for caching
+                                }
+			}
+		});    
+
+    socket.on('say', new SocketEventListener<Message>() {
+			@Override
+			public void actionPerformed(Message message) {
+                                //this method receive an array of String or just a single String, which indicate a user identifier
+                                List<Socket> sockets = ConnectionHub.getSocketsViaBinding(message.getToUserIds()); 
+				for(Socket socket : sockets) socket.emit('system', socket.getAttribute('userId')+"is online");
+			}
+		});
+    
+}
+```
