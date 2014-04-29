@@ -143,28 +143,35 @@ socket.on("say", new SocketEventListener<String>() { //为say事件注册监听�
 @Override
 public void onConnection(final Socket socket) {
     
-    socket.emit('ready', true);
+    socket.emit("ready", true);
 
-    socket.on('signin', new SocketEventListener<User>() {
+    socket.on("signin", new SocketEventListener<User>() {
 			@Override
 			public void actionPerformed(User user) {
 				if(userService.checkUser(user)) {
                                       //ConnectionHub.bindSocket(String sessionId, String userId)
                                       ConnectionHub.bindSocket(socket.getSessionId, user.getId);
                                       
-                                      socket.setAttribute('userId', user.getId); //set attribute on socket for caching
+                                      socket.setAttribute("userId", user.getId); //set attribute on socket for caching
                                 }
 			}
 		});    
 
-    socket.on('say', new SocketEventListener<Message>() {
+    socket.on("say", new SocketEventListener<Message>() {
 			@Override
 			public void actionPerformed(Message message) {
                                 //this method receive an array of String or just a single String, which indicate a user identifier
                                 List<Socket> sockets = ConnectionHub.getSocketsViaBinding(message.getToUserIds()); 
-				for(Socket socket : sockets) socket.emit('system', socket.getAttribute('userId')+"is online");
+				for(Socket socket : sockets) socket.emit("system", socket.getAttribute("userId")+"is online");
+
+                                List<String> offlineUserIds = ConnectionHub.getOfflineBindings(message.getToUserIds());
+                                
+                                messageService.addMessageToUserByIds(offlineUserIds); //save offline messages to database for offline users
 			}
+
 		});
     
 }
 ```
+
+For Client Side Wiki, Click Here :)
