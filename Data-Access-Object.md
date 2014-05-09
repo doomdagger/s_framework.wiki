@@ -2,7 +2,8 @@
 1. 创建一个Dao并继承BaseDaoImpl\<T\> T:是对应实体类；
 2. 给该Dao添加类注解@Repository("") 参数习惯为该Dao类名，首字母小写；
 3. 添加JdbcTemplate实例，并添加注解@Autowired，同时重写getJdbcTemplate方法，添加setJdbcTemplate方法；
-4.在该Dao类可以调用getSQL("add")获得SQL文，参数add为SQL文类中的静态常量。
+4.在该Dao类可以调用getSQL("add")获得SQL文，参数add为SQL文类中的静态常量；
+5.在Dao类中调用BaseDaoImpl类中的方法对数据库进行操作。
 ```java
 com.*.*.dao.impl 
 @Repository("sysSettingDao")
