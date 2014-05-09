@@ -7,7 +7,7 @@
 com.*.*.dao.impl 
 @Repository("sysSettingDao")
 public class SysSettingDao extends BaseDaoImpl<SysSetting>{
-super("");//参数为SQL文的类名，如果没有SQL文，此处为""即可。
+        super("");//参数为SQL文的类名，如果没有SQL文，此处为""即可。
 	@Autowired
 	private JdbcTemplate jdbcTemplate;
 	@Override
