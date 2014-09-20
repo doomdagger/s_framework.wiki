@@ -1,6 +1,6 @@
 s_framework的WebSocket模块效仿了[socket.io](http://socket.io/)的API设计，采用了事件驱动的基本模型。基于这个模型，可以快速的编写出一个基于WebSocket的即时通信系统，但不仅限于即时通信系统，you can do more with that.
 
-###结构
+### 结构
 
 WebSocket模块均位于`com.hg.ecommerce.websocket`包下，包结构如下:
 ```
